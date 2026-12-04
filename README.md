@@ -6,14 +6,14 @@ FlowVoice is a native macOS app built around a simple interaction: **hold Fn/Glo
 
 Inspired by the hold-to-dictate experience of Wispr Flow, this independent project explores a lightweight approach to everyday dictation and voice-written AI prompts. It combines a SwiftUI menu-bar app, a floating recording HUD, Apple speech recognition, local text formatting, and optional speech and AI providers.
 
-[![Download DMG](https://img.shields.io/badge/Download-v1.0.10%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.10/FlowVoice-v1.0.10-apple-silicon.dmg)
+[![Download DMG](https://img.shields.io/badge/Download-v1.0.11%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.11/FlowVoice-v1.0.11-apple-silicon.dmg)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/harshith49/fn-voice/releases/latest)
 [![Architecture](https://img.shields.io/badge/Architecture-Apple%20Silicon-orange)](https://github.com/harshith49/fn-voice/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ## Download & Install
 
-**[Download FlowVoice v1.0.10 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.10/FlowVoice-v1.0.10-apple-silicon.dmg)**
+**[Download FlowVoice v1.0.11 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.11/FlowVoice-v1.0.11-apple-silicon.dmg)**
 
 No cloning, compiler, or source checkout is needed.
 
@@ -37,16 +37,16 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 | Release | Details |
 | --- | --- |
-| Version | 1.0.10 |
+| Version | 1.0.11 |
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
-| Installer | `FlowVoice-v1.0.10-apple-silicon.dmg` |
-| Size | 61,616,834 bytes |
+| Installer | `FlowVoice-v1.0.11-apple-silicon.dmg` |
+| Size | 61,627,291 bytes |
 
 **SHA-256**
 
 ```text
-056dab560a92be29518f12fa3ee057d24fbc81cdd77c15d3a026f20eb6a86bfd
+0cdbb1934859254b5eeb3948f14bd2b1729b49deb7b6b5411f811bc7b1bb6fa3
 ```
 
 ## What You Can Do
@@ -120,6 +120,8 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 
 ## Recent Improvements
 
+- Keeps the Whisper model loaded between recordings and uses Metal acceleration through private local process pipes. No server, network endpoint, or API key is required.
+- Recognizes polite editing instructions, corrects spoken numeric self-corrections, and avoids prompt mode when an ordinary sentence merely mentions a command.
 - Reuses the prepared microphone setup and starts capture before editor lookup. Uses faster single-candidate Whisper decoding and prevents App Nap during transcription.
 - Removed the Fn hold delay and limited editor focus lookup to 100 ms so slow apps do not block microphone startup.
 - Fixed permission-screen actions that could silently fail under SwiftUI's app delegate wiring.
@@ -135,7 +137,7 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 - Filtered empty audio and non-speech labels before they can become prompts or history entries.
 - Verified the DMG's integrity, mount behavior, bundle signature, and an offline sample transcription.
 
-Physical dictation behavior and latency vary by microphone, recognition engine, language, and target app. Version 1.0.10 uses CPU transcription to avoid GPU startup delays and limits processing time to prevent stuck recordings. No benchmark claim against Wispr Flow is made.
+Physical dictation behavior and latency vary by microphone, recognition engine, language, and target app. The model is prepared at launch and reused for later recordings. If that worker fails, a separate CPU transcription process provides a local fallback. No benchmark claim against Wispr Flow is made.
 
 ## If Text Does Not Appear
 
