@@ -2,18 +2,18 @@
 
 ### Speak naturally. Write at your cursor. Turn ideas into prompts.
 
-FlowVoice is a native macOS app built around a simple interaction: **hold Fn/Globe, speak, and release**. It captures your speech with bundled, offline Whisper recognition, cleans up the transcript, and pastes the result into the text field where you were working.
+FlowVoice captures your speech with bundled, offline Whisper recognition, cleans up the transcript, and pastes the result where you were working. On macOS, **hold Fn/Globe, speak, and release**. The Windows portable preview uses **hold F8**.
 
-Inspired by the hold-to-dictate experience of Wispr Flow, this independent project explores a lightweight approach to everyday dictation and voice-written AI prompts. It combines a SwiftUI menu-bar app, a floating recording HUD, Apple speech recognition, local text formatting, and optional speech and AI providers.
+Inspired by the hold-to-dictate experience of Wispr Flow, this independent project brings together everyday dictation and voice-written prompts. Both downloads include their offline recognizer and English model, with no API key or usage charge.
 
-[![Download DMG](https://img.shields.io/badge/Download-v1.0.11%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.11/FlowVoice-v1.0.11-apple-silicon.dmg)
+[![Download DMG](https://img.shields.io/badge/Download-v1.0.12%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-apple-silicon.dmg)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/harshith49/fn-voice/releases/latest)
 [![Architecture](https://img.shields.io/badge/Architecture-Apple%20Silicon-orange)](https://github.com/harshith49/fn-voice/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-## Download & Install
+## Download & Install — macOS
 
-**[Download FlowVoice v1.0.11 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.11/FlowVoice-v1.0.11-apple-silicon.dmg)**
+**[Download FlowVoice v1.0.12 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-apple-silicon.dmg)**
 
 No cloning, compiler, or source checkout is needed.
 
@@ -37,17 +37,35 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 | Release | Details |
 | --- | --- |
-| Version | 1.0.11 |
+| Version | 1.0.12 |
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
-| Installer | `FlowVoice-v1.0.11-apple-silicon.dmg` |
-| Size | 62,781,270 bytes |
+| Installer | `FlowVoice-v1.0.12-apple-silicon.dmg` |
+| Size | 62,758,560 bytes |
 
 **SHA-256**
 
 ```text
-995f8962d3a769bbbed9047108fdf8ed17eabdbd588305da7fd263b3bf31c8f3
+67d78d0a1b1157926a5fe33132c19a247f568f44f688791715ca32064a7c49ca
 ```
+
+## Download & Install — Windows portable preview
+
+**[Download FlowVoice v1.0.12 for Windows x64](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-windows-x64.zip)**
+
+Requires Windows 10/11 on an Intel/AMD x64 processor with AVX2. The ZIP includes the .NET runtime, recognizer, and model. No developer tools or source checkout are needed.
+
+1. Download the ZIP, choose **Extract All**, and keep its files together.
+2. Open **FlowVoice.exe**. It is unsigned; only approve SmartScreen if you trust this download.
+3. Allow desktop microphone access in **Windows Settings → Privacy & security → Microphone**.
+4. Focus an editable text field, **hold F8**, speak, and release.
+5. Choose your mode and save one vocabulary term or pronunciation mapping per line.
+
+F8 is reserved while FlowVoice is running. Windows Fn behavior varies by keyboard, so this build uses F8. Administrator apps or protected fields can reject automatic paste; use **Copy last result** if necessary. The preview supports dictation modes, recognition vocabulary, last-result copying, and clipboard restoration. Mac features such as the floating HUD and searchable history are not included in this preview.
+
+The Windows build passed automated recognition and text-rule tests on a Windows runner. Real microphones, F8 interaction, and paste into third-party apps still require testing on a Windows PC. Windows ARM64 is not tested. The Windows ZIP checksum is included in the release notes.
+
+Windows ZIP SHA-256: `fa113eeec45f56d140b7f2948b9f56b0f0a2182842bb2a01cb5fd4955cd7b7c0`.
 
 ## What You Can Do
 
@@ -108,11 +126,19 @@ flowchart TD
 | Permission handling | Live permission refresh, a working Check Again action, and restart/recovery instructions |
 | Local history | Review, search, and copy previous dictations and prompts |
 | Formatting settings | Control filler removal and capitalization |
-| Personal vocabulary | Applies your preferred capitalization to recognized technical terms |
+| Personal vocabulary | Guides recognition and cleanup in every mode; supports pronunciation mappings such as `flow voice => FlowVoice` |
 
 Insertion depends on the target editor accepting Accessibility updates or paste events. Keep the cursor in the field where you want the result.
 
 ## Speech & Processing Options
+
+### Vocabulary and room noise
+
+Add your words under **Settings → Prompt Intelligence → Personal Vocabulary** on Mac, or the vocabulary box on Windows. Entries such as `FlowVoice` also match “flow voice”; explicit mappings such as `code x => Codex` handle other pronunciations. Vocabulary now guides transcription, rather than only changing the final capitalization, and applies in Auto Detect too.
+
+Mac background-noise reduction is enabled by default using Apple's voice processing, without automatic gain boosting. If it muffles your microphone, turn off **Reduce microphone background noise** and restart FlowVoice. Windows uses its microphone and system audio enhancements rather than Apple's processing.
+
+These features do not identify a particular speaker. Nearby conversations or TV speech can still be transcribed. A close microphone or headset helps separate your voice; this release does not claim to reject every other person's speech.
 
 The default path uses bundled **Whisper base.en (quantized)** and local rule-based formatting. The app contains no cloud-provider code, API-key field, or network transcription path. There is no API key, subscription, per-minute charge, or runtime model download. The bundled model targets English. If Whisper labels audible speech as non-speech, FlowVoice can retry with Apple's on-device recognizer; it will never switch to an online recognizer. You can also select Apple On-Device as your main engine in Settings.
 
@@ -120,6 +146,9 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 
 ## Recent Improvements
 
+- Added a standalone Windows x64 preview with F8 hold-to-talk and offline recognition.
+- Applied personal vocabulary during recognition and Auto Detect, including explicit pronunciation mappings.
+- Added optional native microphone noise reduction on Mac; restart to apply changes.
 - Keeps the Whisper model loaded between recordings and uses Metal acceleration through private local process pipes. No server, network endpoint, or API key is required.
 - Recognizes polite editing instructions, corrects spoken numeric self-corrections, and avoids prompt mode when an ordinary sentence merely mentions a command.
 - Reuses the prepared microphone setup and starts capture before editor lookup. Uses faster single-candidate Whisper decoding and prevents App Nap during transcription.
