@@ -41,12 +41,12 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
 | Installer | `FlowVoice-v1.0.11-apple-silicon.dmg` |
-| Size | 61,627,291 bytes |
+| Size | 62,781,270 bytes |
 
 **SHA-256**
 
 ```text
-0cdbb1934859254b5eeb3948f14bd2b1729b49deb7b6b5411f811bc7b1bb6fa3
+995f8962d3a769bbbed9047108fdf8ed17eabdbd588305da7fd263b3bf31c8f3
 ```
 
 ## What You Can Do
@@ -137,7 +137,7 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 - Filtered empty audio and non-speech labels before they can become prompts or history entries.
 - Verified the DMG's integrity, mount behavior, bundle signature, and an offline sample transcription.
 
-Physical dictation behavior and latency vary by microphone, recognition engine, language, and target app. The model is prepared at launch and reused for later recordings. If that worker fails, a separate CPU transcription process provides a local fallback. No benchmark claim against Wispr Flow is made.
+Physical dictation behavior and latency vary by microphone, recognition engine, language, and target app. The model is prepared at launch and reused for later recordings. During preparation, or if that worker fails, a CPU-only transcription process handles speech without loading Metal. No benchmark claim against Wispr Flow is made.
 
 ## If Text Does Not Appear
 
