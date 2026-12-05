@@ -6,14 +6,14 @@ FlowVoice captures your speech with bundled, offline Whisper recognition, cleans
 
 Inspired by the hold-to-dictate experience of Wispr Flow, this independent project brings together everyday dictation and voice-written prompts. Both downloads include their offline recognizer and English model, with no API key or usage charge.
 
-[![Download DMG](https://img.shields.io/badge/Download-v1.0.12%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-apple-silicon.dmg)
+[![Download DMG](https://img.shields.io/badge/Download-v1.0.13%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.13/FlowVoice-v1.0.13-apple-silicon.dmg)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/harshith49/fn-voice/releases/latest)
 [![Architecture](https://img.shields.io/badge/Architecture-Apple%20Silicon-orange)](https://github.com/harshith49/fn-voice/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ## Download & Install — macOS
 
-**[Download FlowVoice v1.0.12 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-apple-silicon.dmg)**
+**[Download FlowVoice v1.0.13 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.13/FlowVoice-v1.0.13-apple-silicon.dmg)**
 
 No cloning, compiler, or source checkout is needed.
 
@@ -37,21 +37,23 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 | Release | Details |
 | --- | --- |
-| Version | 1.0.12 |
+| Version | 1.0.13 |
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
-| Installer | `FlowVoice-v1.0.12-apple-silicon.dmg` |
-| Size | 62,758,560 bytes |
+| Installer | `FlowVoice-v1.0.13-apple-silicon.dmg` |
+| Size | 62,765,160 bytes |
 
 **SHA-256**
 
 ```text
-67d78d0a1b1157926a5fe33132c19a247f568f44f688791715ca32064a7c49ca
+2f0d4aac016265edd7bcff4f280a9c4acd0e233d2792e972470289a81ee2b50f
 ```
 
 ## Download & Install — Windows portable preview
 
 **[Download FlowVoice v1.0.12 for Windows x64](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-windows-x64.zip)**
+
+The Windows preview remains v1.0.12. The v1.0.13 release updates the Mac app.
 
 Requires Windows 10/11 on an Intel/AMD x64 processor with AVX2. The ZIP includes the .NET runtime, recognizer, and model. No developer tools or source checkout are needed.
 
@@ -77,20 +79,25 @@ These are rule-based formatting features; they do not promise the full grammatic
 
 ### Write prompts for Codex and other AI apps
 
-Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. Prompt formatting runs locally, without an API key or an AI-provider call.
+Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. On Mac v1.0.13, local templates add relevant guidance for fixes, coding, writing, summaries, and translation. No API key or model download is required for prompt formatting.
 
 For example, say:
 
-> Build a login page with email and password.
+> Fix the login button. Do not remove rate limiting.
 
-FlowVoice inserts only your cleaned instruction:
+FlowVoice preserves your instruction and adds relevant guidance:
 
 ```text
 Task:
-Build a login page with email and password.
+Fix the login button. Do not remove rate limiting.
+
+Approach:
+Identify the cause. Preserve all stated constraints, make only authorized corrections, verify the result, and state anything you could not verify.
 ```
 
 Review and submit the prompt in Codex or your chosen AI app. FlowVoice prepares the instruction; the receiving app executes it.
+
+Repeated Task headers are removed. Prompt cleanup preserves quoted text, code, paths, URLs, numbers, and negations. Already supplied Approach instructions are kept. The guidance comes from local rules, so it does not rewrite your request using a generative model or invent product requirements.
 
 ### Let Auto Detect choose the format
 
@@ -146,6 +153,7 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 
 ## Recent Improvements
 
+- Mac v1.0.13 adds reliable Voice-to-Prompt templates and fixes quiet or brief speech being discarded when a recording contains pauses. A single brief click still does not qualify as speech.
 - Added a standalone Windows x64 preview with F8 hold-to-talk and offline recognition.
 - Applied personal vocabulary during recognition and Auto Detect, including explicit pronunciation mappings.
 - Added optional native microphone noise reduction on Mac; restart to apply changes.
