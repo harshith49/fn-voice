@@ -26,6 +26,17 @@ Use the download link above. GitHub's **Code → Download ZIP** and **Source cod
 5. Grant **Accessibility**, **Microphone**, and **Speech Recognition** access when prompted.
 6. Click an editable text field, hold **Fn/Globe**, speak after the recording HUD appears, and release.
 
+### First test on another Mac (including M4)
+
+1. Quit older copies, replace FlowVoice in Applications with v1.0.14, eject the DMG, and launch the Applications copy.
+2. Enable **FlowVoice** under **System Settings → Privacy & Security → Accessibility** and **Microphone**. These permissions must be granted separately on each Mac. If Accessibility is enabled but FlowVoice reports denied, remove its old entry, add the Applications copy again, enable it, and restart FlowVoice.
+3. In FlowVoice Settings, select **Offline Whisper (bundled)** and leave **Reduce microphone background noise** off. Apple Speech Recognition permission is only needed for the optional Apple engine and fallback.
+4. Select **Voice-to-Prompt**. Use **Tap to Speak** in the Dashboard, say “Fix the login button. Do not remove rate limiting,” then click **Stop Recording**. The test box should show a Task section containing both sentences and an Approach section.
+5. Repeat by holding **Fn/Globe** instead of clicking Tap to Speak. If macOS opens emoji, Dictation, or changes the input language, set **System Settings → Keyboard → Press Fn/Globe key to → Do Nothing**. See [Apple's Keyboard settings guide](https://support.apple.com/en-mn/guide/mac-help/-kbdm162/mac).
+6. Click an editable field in Notes, Codex, or your preferred app, hold Fn through the phrase, and release. Review the inserted prompt before submitting it.
+
+If Tap to Speak works but Fn does not, check Accessibility and conflicting keyboard/dictation tools. Some external keyboards handle Fn internally and do not send a macOS Fn event; use the Mac's built-in keyboard or Tap to Speak to isolate this. If neither test hears your voice, select the correct microphone under **System Settings → Sound → Input** and check its input meter. If the Dashboard shows the result but another app does not receive it, use History or Paste Last Transcript and check that the target field accepts typing.
+
 ### First launch: “FlowVoice Not Opened”
 
 This release is ad-hoc signed but **not Apple-notarized**. macOS may show “Apple could not verify FlowVoice is free of malware” even though the DMG downloaded successfully. Only continue if you downloaded it from this repository and trust it; you can compare the DMG's SHA-256 checksum below.
