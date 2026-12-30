@@ -6,14 +6,14 @@ FlowVoice captures your speech with bundled, offline Whisper recognition, cleans
 
 Inspired by the hold-to-dictate experience of Wispr Flow, this independent project brings together everyday dictation and voice-written prompts. Both downloads include their offline recognizer and English model, with no API key or usage charge.
 
-[![Download DMG](https://img.shields.io/badge/Download-v1.0.14%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.14/FlowVoice-v1.0.14-apple-silicon.dmg)
+[![Download DMG](https://img.shields.io/badge/Download-v1.0.15%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.15/FlowVoice-v1.0.15-apple-silicon.dmg)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/harshith49/fn-voice/releases/latest)
 [![Architecture](https://img.shields.io/badge/Architecture-Apple%20Silicon-orange)](https://github.com/harshith49/fn-voice/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ## Download & Install — macOS
 
-**[Download FlowVoice v1.0.14 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.14/FlowVoice-v1.0.14-apple-silicon.dmg)**
+**[Download FlowVoice v1.0.14 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.15/FlowVoice-v1.0.15-apple-silicon.dmg)**
 
 For Apple Silicon Macs (M1 or newer, including M4), running macOS 14 or later. No cloning, compiler, or source checkout is needed.
 
@@ -35,7 +35,7 @@ Use the download link above. GitHub's **Code → Download ZIP** and **Source cod
 5. Repeat by holding **Fn/Globe** instead of clicking Tap to Speak. If macOS opens emoji, Dictation, or changes the input language, set **System Settings → Keyboard → Press Fn/Globe key to → Do Nothing**. See [Apple's Keyboard settings guide](https://support.apple.com/en-mn/guide/mac-help/-kbdm162/mac).
 6. Click an editable field in Notes, Codex, or your preferred app, hold Fn through the phrase, and release. Review the inserted prompt before submitting it.
 
-If Tap to Speak works but Fn does not, check Accessibility and conflicting keyboard/dictation tools. Some external keyboards handle Fn internally and do not send a macOS Fn event; use the Mac's built-in keyboard or Tap to Speak to isolate this. If neither test hears your voice, select the correct microphone under **System Settings → Sound → Input** and check its input meter. If the Dashboard shows the result but another app does not receive it, use History or Paste Last Transcript and check that the target field accepts typing.
+If Tap to Speak works but Fn does not, check Accessibility and conflicting keyboard/dictation tools. v1.0.15 accepts Fn events from more keyboard event sources while still filtering out unrelated key codes. Some external keyboards handle Fn internally and do not send a macOS Fn event; use the Mac's built-in keyboard or Tap to Speak to isolate this. If neither test hears your voice, select the correct microphone under **System Settings → Sound → Input** and check its input meter. If the Dashboard shows the result but another app does not receive it, use History or Paste Last Transcript and check that the target field accepts typing.
 
 ### First launch: “FlowVoice Not Opened”
 
@@ -50,23 +50,23 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 | Release | Details |
 | --- | --- |
-| Version | 1.0.14 |
+| Version | 1.0.15 |
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
-| Installer | `FlowVoice-v1.0.14-apple-silicon.dmg` |
-| Size | 62,767,691 bytes |
+| Installer | `FlowVoice-v1.0.15-apple-silicon.dmg` |
+| Size | 62,767,653 bytes |
 
 **SHA-256**
 
 ```text
-dcff56017b563f4277551d0a1a5eec7ff5c41d307974b78fcf8f80fe2aaa84e5
+743499509f8dde51489a214051c0c13f5c8ecf8d211dfa99a3813c4e3ae4f490
 ```
 
 ## Download & Install — Windows portable preview
 
 **[Download FlowVoice v1.0.12 for Windows x64](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-windows-x64.zip)**
 
-The Windows preview remains v1.0.12. The v1.0.14 release updates the Mac app.
+The Windows preview remains v1.0.12. The v1.0.15 release updates the Mac app.
 
 Requires Windows 10/11 on an Intel/AMD x64 processor with AVX2. The ZIP includes the .NET runtime, recognizer, and model. No developer tools or source checkout are needed.
 
@@ -92,7 +92,7 @@ These are rule-based formatting features; they do not promise the full grammatic
 
 ### Write prompts for Codex and other AI apps
 
-Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. On Mac v1.0.14, local templates add relevant guidance for fixes, coding, writing, summaries, and translation. No API key or model download is required for prompt formatting.
+Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. On Mac v1.0.15, local templates add relevant guidance for fixes, coding, writing, summaries, and translation. No API key or model download is required for prompt formatting.
 
 For example, say:
 
@@ -166,7 +166,7 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 
 ## Recent Improvements
 
-- Mac v1.0.14 defaults to raw microphone capture, falls back to bundled Whisper when Apple recognition is unavailable or fails, and avoids redundant recognition retries.
+- Mac v1.0.15 defaults to raw microphone capture, falls back to bundled Whisper when Apple recognition is unavailable or fails, and avoids redundant recognition retries.
 - Removed the fixed 150 ms paste wait when the target app is already active. Voice-to-Prompt better preserves decimal corrections, URLs, file paths, quoted text, and coding intent.
 - Mac v1.0.13 adds reliable Voice-to-Prompt templates and fixes quiet or brief speech being discarded when a recording contains pauses. A single brief click still does not qualify as speech.
 - Added a standalone Windows x64 preview with F8 hold-to-talk and offline recognition.
