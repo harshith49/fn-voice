@@ -6,14 +6,14 @@ FlowVoice captures your speech with bundled, offline Whisper recognition, cleans
 
 Inspired by the hold-to-dictate experience of Wispr Flow, this independent project brings together everyday dictation and voice-written prompts. Both downloads include their offline recognizer and English model, with no API key or usage charge.
 
-[![Download DMG](https://img.shields.io/badge/Download-v1.0.15%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.15/FlowVoice-v1.0.15-apple-silicon.dmg)
+[![Download DMG](https://img.shields.io/badge/Download-v1.0.16%20DMG-blue)](https://github.com/harshith49/fn-voice/releases/download/v1.0.16/FlowVoice-v1.0.16-apple-silicon.dmg)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-black)](https://github.com/harshith49/fn-voice/releases/latest)
 [![Architecture](https://img.shields.io/badge/Architecture-Apple%20Silicon-orange)](https://github.com/harshith49/fn-voice/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ## Download & Install — macOS
 
-**[Download FlowVoice v1.0.14 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.15/FlowVoice-v1.0.15-apple-silicon.dmg)**
+**[Download FlowVoice v1.0.14 for Apple Silicon](https://github.com/harshith49/fn-voice/releases/download/v1.0.16/FlowVoice-v1.0.16-apple-silicon.dmg)**
 
 For Apple Silicon Macs (M1 or newer, including M4), running macOS 14 or later. No cloning, compiler, or source checkout is needed.
 
@@ -50,10 +50,10 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 | Release | Details |
 | --- | --- |
-| Version | 1.0.15 |
+| Version | 1.0.16 |
 | Platform | macOS 14 or later |
 | Architecture | Apple Silicon / arm64 |
-| Installer | `FlowVoice-v1.0.15-apple-silicon.dmg` |
+| Installer | `FlowVoice-v1.0.16-apple-silicon.dmg` |
 | Size | 62,767,653 bytes |
 
 **SHA-256**
@@ -66,7 +66,7 @@ If **Open Anyway** is missing, try opening the Applications copy once more, then
 
 **[Download FlowVoice v1.0.12 for Windows x64](https://github.com/harshith49/fn-voice/releases/download/v1.0.12/FlowVoice-v1.0.12-windows-x64.zip)**
 
-The Windows preview remains v1.0.12. The v1.0.15 release updates the Mac app.
+The Windows preview remains v1.0.12. The v1.0.16 release updates the Mac app.
 
 Requires Windows 10/11 on an Intel/AMD x64 processor with AVX2. The ZIP includes the .NET runtime, recognizer, and model. No developer tools or source checkout are needed.
 
@@ -92,7 +92,7 @@ These are rule-based formatting features; they do not promise the full grammatic
 
 ### Write prompts for Codex and other AI apps
 
-Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. On Mac v1.0.15, local templates add relevant guidance for fixes, coding, writing, summaries, and translation. No API key or model download is required for prompt formatting.
+Use **Voice-to-Prompt** to speak an instruction and insert a formatted prompt into your AI app. On Mac v1.0.16, local templates add relevant guidance for fixes, coding, writing, summaries, and translation. No API key or model download is required for prompt formatting.
 
 For example, say:
 
@@ -166,7 +166,9 @@ Voice-to-Prompt formats your spoken words into a short instruction for the targe
 
 ## Recent Improvements
 
-- Mac v1.0.15 defaults to raw microphone capture, falls back to bundled Whisper when Apple recognition is unavailable or fails, and avoids redundant recognition retries.
+- Mac v1.0.16 defaults to bundled offline Whisper, races it with Apple recognition when Apple is selected, and accepts Fn key events from more keyboard event sources.
+
+- Mac v1.0.16 defaults to raw microphone capture, falls back to bundled Whisper when Apple recognition is unavailable or fails, and avoids redundant recognition retries.
 - Removed the fixed 150 ms paste wait when the target app is already active. Voice-to-Prompt better preserves decimal corrections, URLs, file paths, quoted text, and coding intent.
 - Mac v1.0.13 adds reliable Voice-to-Prompt templates and fixes quiet or brief speech being discarded when a recording contains pauses. A single brief click still does not qualify as speech.
 - Added a standalone Windows x64 preview with F8 hold-to-talk and offline recognition.
